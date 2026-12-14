@@ -3,6 +3,7 @@ from pathlib import Path
 from urllib.parse import urlparse
 import json
 import time
+import urllib.request
 
 ROOT = Path(__file__).resolve().parents[1]
 FRONTEND = ROOT / "frontend"
@@ -20,6 +21,35 @@ class WelemaHandler(SimpleHTTPRequestHandler):
                 "service": "WELEMA MINING",
                 "status": "ONLINE"
             })
+
+        if path == "/api/bitcoin":
+            endpoints = {
+                "height": "/blocks/tip/height",
+                "mempool": "/mempool",
+                "fees": "/v1/fees/recommended",
+                "difficulty": "/v1/difficulty-adjustment"
+            }
+            data = {}
+            try:
+                for key, endpoint in endpoints.items():
+                    request = urllib.request.Request(
+                        "https://mempool.space/api" + endpoint,
+                        headers={"User-Agent": "Welema-Mining/1.0"}
+                    )
+                    with urllib.request.urlopen(request, timeout=12) as response:
+                        data[key] = json.loads(response.read().decode())
+                return self.send_json({
+                    "status": "CONNECTED",
+                    "network": "Bitcoin Mainnet",
+                    "source": "mempool.space",
+                    "data": data
+                })
+            except Exception as error:
+                return self.send_json({
+                    "status": "API_UNAVAILABLE",
+                    "network": "Bitcoin Mainnet",
+                    "error": str(error)
+                })
 
         if path == "/api/status":
             return self.send_json({

@@ -29,6 +29,7 @@ const connection=document.getElementById("connection");
 const clock=document.getElementById("live-clock");
 
 let apiStatus={};
+let bitcoinData=null;
 let apiOnline=false;
 let lastSync=null;
 
@@ -36,7 +37,7 @@ const pages={
   overview:()=>renderOverview(apiStatus),
   mining:()=>renderMining(),
   mainpower:()=>renderMainPower(),
-  bitcoin:()=>renderBitcoin(),
+  bitcoin:()=>renderBitcoin(bitcoinData),
   wallet:()=>renderWallet(),
   market:()=>renderMarket(),
   settings:()=>renderSettings()
@@ -109,6 +110,18 @@ async function refreshAPI() {
   if(getPage()==="overview") render();
 }
 
+async function refreshBitcoin() {
+  try {
+    const response = await fetch("/api/bitcoin", {cache:"no-store"});
+    if (!response.ok) throw new Error("API Bitcoin indisponível");
+    bitcoinData = await response.json();
+  } catch (error) {
+    bitcoinData = {status:"API_UNAVAILABLE", error:error.message};
+  }
+
+  if (getPage() === "bitcoin") render();
+}
+
 function updateClock() {
   clock.textContent=new Date().toLocaleTimeString("pt-PT");
 }
@@ -122,8 +135,10 @@ function updateInterface() {
 render();
 updateClock();
 refreshAPI();
+refreshBitcoin();
 setInterval(updateInterface,1000);
 setInterval(refreshAPI,5000);
+setInterval(refreshBitcoin,30000);
 
 console.info(`${APP.name} ${APP.version} carregado.`);
 initControlCenter();

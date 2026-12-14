@@ -1,0 +1,107 @@
+:root {
+  --wm-g10-bg:#07090d;
+  --wm-g10-panel:#10151d;
+  --wm-g10-panel2:#151c26;
+  --wm-g10-gold:#e8b94f;
+  --wm-g10-gold2:#ffda82;
+  --wm-g10-text:#f5f6f8;
+  --wm-g10-muted:#929dab;
+  --wm-g10-green:#36c98a;
+  --wm-g10-red:#e45b65;
+  --wm-g10-line:rgba(232,185,79,.19);
+}
+.wm-g10-screen {
+  position:fixed; inset:0; z-index:99990;
+  overflow:auto; color:var(--wm-g10-text);
+  background:
+    radial-gradient(ellipse at 50% -20%,rgba(232,185,79,.16),transparent 48%),
+    linear-gradient(145deg,#080a0e,#0b1018 60%,#080a0e);
+  font-family:Inter,system-ui,-apple-system,sans-serif;
+}
+.wm-g10-wrap {
+  width:min(1100px,100%); min-height:100%;
+  margin:auto; padding:clamp(22px,5vw,64px);
+  display:flex; flex-direction:column; justify-content:center;
+}
+.wm-g10-brand {
+  display:flex; align-items:center; gap:14px;
+  margin-bottom:36px;
+}
+.wm-g10-brand-mark {
+  width:48px; height:48px; border:1px solid var(--wm-g10-gold);
+  border-radius:15px; display:grid; place-items:center;
+  color:var(--wm-g10-gold); font-weight:900; font-size:21px;
+  box-shadow:0 0 28px rgba(232,185,79,.12);
+}
+.wm-g10-brand-name {font-size:17px;font-weight:900;letter-spacing:2px}
+.wm-g10-brand-sub {font-size:10px;color:var(--wm-g10-muted);letter-spacing:2px;margin-top:4px}
+.wm-g10-heading {font-size:clamp(30px,6vw,54px);line-height:1.05;letter-spacing:-1.8px;margin:0 0 14px}
+.wm-g10-heading span {color:var(--wm-g10-gold)}
+.wm-g10-lead {max-width:680px;color:var(--wm-g10-muted);line-height:1.7;font-size:14px}
+.wm-g10-card {
+  background:linear-gradient(145deg,rgba(21,28,38,.96),rgba(12,17,24,.98));
+  border:1px solid var(--wm-g10-line);border-radius:22px;
+  padding:clamp(20px,4vw,30px);box-shadow:0 20px 70px rgba(0,0,0,.28);
+}
+.wm-g10-security-grid {
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:12px;margin:22px 0;
+}
+.wm-g10-security-item {
+  border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.025);
+  border-radius:15px;padding:16px;min-width:0;
+}
+.wm-g10-security-icon {font-size:23px;margin-bottom:12px}
+.wm-g10-security-item strong {display:block;font-size:13px;margin-bottom:7px}
+.wm-g10-security-item small {display:block;color:var(--wm-g10-muted);line-height:1.5}
+.wm-g10-state {
+  display:inline-flex;align-items:center;gap:7px;font-size:10px;
+  letter-spacing:.7px;text-transform:uppercase;color:var(--wm-g10-gold);
+  margin-top:12px;
+}
+.wm-g10-state:before {content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.wm-g10-input {
+  width:100%;box-sizing:border-box;padding:15px 16px;border-radius:12px;
+  color:white;background:#090e15;border:1px solid rgba(255,255,255,.13);
+  outline:none;font-size:15px;margin:12px 0;
+}
+.wm-g10-input:focus {border-color:var(--wm-g10-gold);box-shadow:0 0 0 3px rgba(232,185,79,.1)}
+.wm-g10-button {
+  display:inline-flex;justify-content:center;align-items:center;gap:9px;
+  min-height:46px;padding:0 20px;border-radius:12px;border:1px solid var(--wm-g10-gold);
+  background:linear-gradient(135deg,var(--wm-g10-gold2),var(--wm-g10-gold));
+  color:#17120a;font-weight:900;letter-spacing:.5px;cursor:pointer;
+}
+.wm-g10-button.secondary {background:transparent;color:var(--wm-g10-gold)}
+.wm-g10-button:focus-visible,.wm-g10-nav:focus-visible {outline:3px solid white;outline-offset:3px}
+.wm-g10-note {font-size:11px;color:var(--wm-g10-muted);line-height:1.6;margin-top:14px}
+.wm-g10-divider {height:1px;background:rgba(255,255,255,.08);margin:22px 0}
+.wm-g10-menu {
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:28px;
+}
+.wm-g10-nav {
+  display:block;text-align:left;width:100%;min-height:126px;padding:20px;
+  border-radius:17px;border:1px solid rgba(255,255,255,.09);
+  background:linear-gradient(145deg,#141b25,#0d121a);
+  color:var(--wm-g10-text);cursor:pointer;
+}
+.wm-g10-nav:hover {border-color:var(--wm-g10-gold);transform:translateY(-2px)}
+.wm-g10-nav b {display:block;font-size:14px;margin:10px 0 6px}
+.wm-g10-nav small {color:var(--wm-g10-muted);line-height:1.5}
+.wm-g10-nav-icon {font-size:22px;color:var(--wm-g10-gold)}
+.wm-g10-footer {margin-top:30px;color:#75808e;font-size:10px;letter-spacing:1px}
+.wm-g10-hidden {display:none!important}
+.wm-g10-mining-command {display:none!important}
+@media(max-width:720px) {
+  .wm-g10-security-grid {grid-template-columns:1fr}
+  .wm-g10-menu {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .wm-g10-wrap {padding:24px 18px}
+}
+@media(max-width:420px) {
+  .wm-g10-menu {grid-template-columns:1fr}
+  .wm-g10-nav {min-height:100px}
+}
+@media(prefers-reduced-motion:reduce) {
+  .wm-g10-nav {transition:none}
+  .wm-g10-nav:hover {transform:none}
+}

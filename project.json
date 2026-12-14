@@ -1,0 +1,127 @@
+{
+  "name": "Welema Mining",
+  "codename": "Genesis",
+  "version": "1.2.0",
+  "network": "bitcoin-mainnet",
+  "algorithm": "SHA-256d",
+  "consensus": "Proof-of-Work",
+  "target_hashrate": "3 EH/s",
+  "hashrate_status": "NOT_MEASURED",
+  "currency": "BTC",
+  "fiat_currency": "USD",
+  "web_port": 18760,
+  "api_port": 18761,
+  "mainpower_port": 18762,
+  "update_port": 18763,
+  "engine_port": 18764,
+  "monitor_port": 18765,
+  "refresh_seconds": 5,
+  "platform": [
+    "web",
+    "android"
+  ],
+  "security": {
+    "password_authentication_enabled": false,
+    "biometric_authentication_enabled": false,
+    "facial_2d_enabled": false,
+    "facial_3d_enabled": false,
+    "presentation_mode_only": true
+  },
+  "interface_release": "GENESIS-12",
+  "responsive_support": [
+    "Android",
+    "Tablet",
+    "Desktop"
+  ],
+  "visual_system": "WM11_GLOBAL_UI",
+  "interface_features": [
+    "advanced_panels",
+    "sector_subnavigation",
+    "service_status_visuals",
+    "notification_center",
+    "data_tables",
+    "time_series_chart_components",
+    "responsive_mobile_tablet_desktop"
+  ],
+  "existing_routes_preserved": true,
+  "last_interface_upgrade": "2026-12-14",
+  "features": [
+    "advanced_control_center",
+    "session_activity_log",
+    "keyboard_navigation_shortcuts",
+    "accessibility_enhancements",
+    "data_visualization_engine",
+    "interface_refresh_indicator",
+    "security_access_panel",
+    "password_policy_evaluation",
+    "password_visibility_control",
+    "biometric_capability_detection",
+    "responsive_interface_refinement",
+    "data_card_and_chart_visual_refinement",
+    "security_status_components",
+    "consistent_design_system",
+    "reusable_interface_components",
+    "button_interaction_states",
+    "accessible_subsection_tabs",
+    "dynamic_interface_observer",
+    "live_password_policy_feedback",
+    "responsive_page_layout_refinement",
+    "unified_page_layout",
+    "command_palette_navigation",
+    "time_range_chart_filters",
+    "interactive_sortable_tables",
+    "security_readiness_checklist",
+    "dialog_focus_management"
+  ],
+  "backend_server_modified": false,
+  "backend_authentication_enabled": false,
+  "biometric_authentication_enabled": false,
+  "real_authentication_enabled": false,
+  "experience": {
+    "entry_screen": "security-first",
+    "main_screen": "module-navigation",
+    "modules": [
+      "overview",
+      "mining",
+      "mainpower",
+      "bitcoin",
+      "wallet",
+      "market",
+      "settings"
+    ],
+    "mining_controls_scope": "mining"
+  },
+  "visual_identity": {
+    "base": "deep-black",
+    "primary": "intense-metallic-gold",
+    "success": "operational-green",
+    "danger": "alert-red",
+    "layout": "responsive-multi-column"
+  },
+  "page_migration": {
+    "adapter": "frontend/src/page-adapter.js",
+    "profiles": "frontend/src/page-profiles.js",
+    "pages": [
+      "overview",
+      "mining",
+      "mainpower",
+      "bitcoin",
+      "wallet",
+      "market",
+      "settings"
+    ],
+    "routes_changed": false,
+    "catalog_changed": false
+  },
+  "authentication": {
+    "provider": "supabase",
+    "password_integration": "prepared",
+    "passkey_integration": "prepared",
+    "session_persistence": "provider-managed",
+    "credentials_embedded": false,
+    "production_enabled": false,
+    "facial_2d_enabled": false,
+    "facial_3d_enabled": false
+  },
+  "ui_preferences_persistence": "localStorage-non-secret-preferences"
+}

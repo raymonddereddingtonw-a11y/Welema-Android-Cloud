@@ -1,0 +1,338 @@
+:root {
+  --wm11-black:#050608;
+  --wm11-bg:#080a0e;
+  --wm11-surface:#0e1219;
+  --wm11-surface-2:#141a23;
+  --wm11-surface-3:#1a222e;
+  --wm11-gold:#f0b82f;
+  --wm11-gold-bright:#ffd66b;
+  --wm11-gold-deep:#9b6810;
+  --wm11-white:#f8f9fc;
+  --wm11-text:#e8ebf1;
+  --wm11-muted:#8994a4;
+  --wm11-green:#20d69a;
+  --wm11-red:#ff5264;
+  --wm11-amber:#ffad42;
+  --wm11-border:rgba(255,255,255,.075);
+  --wm11-gold-border:rgba(240,184,47,.25);
+  --wm11-radius:18px;
+  --wm11-radius-sm:12px;
+  --wm11-shadow:0 18px 50px rgba(0,0,0,.32);
+  --wm11-glow:0 0 28px rgba(240,184,47,.12);
+  --wm11-gap:18px;
+  --wm11-content:1540px;
+}
+html {background:var(--wm11-black);color-scheme:dark}
+body {
+  background:var(--wm11-bg);
+  color:var(--wm11-text);
+  font-family:Inter,"Segoe UI",Roboto,system-ui,sans-serif;
+  font-feature-settings:"ss01" on,"cv11" on;
+  -webkit-font-smoothing:antialiased;
+}
+*,*::before,*::after {box-sizing:border-box}
+::selection {background:var(--wm11-gold);color:#100d05}
+
+/* GENESIS 11 — application grid */
+.wm11-app-container {
+  width:min(100%,var(--wm11-content));
+  margin-inline:auto;
+  padding:clamp(14px,2vw,30px);
+}
+.wm11-layout {
+  display:grid;
+  grid-template-columns:minmax(0,1.65fr) minmax(270px,.85fr);
+  gap:var(--wm11-gap);
+  align-items:start;
+}
+.wm11-main-column,.wm11-side-column {
+  display:grid;gap:var(--wm11-gap);min-width:0;
+}
+.wm11-grid-2 {
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:var(--wm11-gap);min-width:0;
+}
+.wm11-grid-3 {
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:var(--wm11-gap);min-width:0;
+}
+.wm11-grid-4 {
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:14px;min-width:0;
+}
+.wm11-span-2 {grid-column:span 2}
+.wm11-span-full {grid-column:1/-1}
+.wm11-min-width-0 {min-width:0}
+
+/* GENESIS 11 — premium cards */
+.wm11-card {
+  position:relative;min-width:0;overflow:hidden;
+  padding:20px;border-radius:var(--wm11-radius);
+  background:linear-gradient(145deg,#151b25 0%,#0c1017 100%);
+  border:1px solid var(--wm11-border);
+  box-shadow:var(--wm11-shadow);
+}
+.wm11-card::before {
+  content:"";position:absolute;inset:0 auto auto 0;
+  width:100%;height:2px;
+  background:linear-gradient(90deg,transparent,var(--wm11-gold),transparent);
+  opacity:.65;
+}
+.wm11-card--featured {
+  border-color:var(--wm11-gold-border);
+  box-shadow:var(--wm11-shadow),var(--wm11-glow);
+}
+.wm11-card-label {
+  color:var(--wm11-muted);font-size:10px;font-weight:850;
+  letter-spacing:1.3px;text-transform:uppercase;
+}
+.wm11-card-value {
+  margin-top:12px;color:var(--wm11-white);
+  font-size:clamp(22px,3vw,34px);font-weight:900;
+  letter-spacing:-1px;overflow-wrap:anywhere;
+}
+.wm11-card-description {
+  margin-top:8px;color:var(--wm11-muted);
+  font-size:12px;line-height:1.55;
+}
+.wm11-card-icon {
+  display:grid;place-items:center;width:42px;height:42px;
+  border-radius:13px;background:rgba(240,184,47,.12);
+  border:1px solid var(--wm11-gold-border);
+  color:var(--wm11-gold-bright);font-size:19px;
+}
+
+/* GENESIS 11 — page identity */
+.wm11-page-heading {
+  display:flex;justify-content:space-between;align-items:center;
+  flex-wrap:wrap;gap:16px;padding-bottom:18px;margin-bottom:22px;
+  border-bottom:1px solid var(--wm11-border);
+}
+.wm11-page-heading h1 {
+  margin:0;font-size:clamp(25px,3.2vw,38px);
+  line-height:1.08;letter-spacing:-1.2px;
+  font-weight:950;color:var(--wm11-white);
+}
+.wm11-page-heading p {
+  margin:9px 0 0;max-width:700px;
+  color:var(--wm11-muted);font-size:13px;line-height:1.65;
+}
+.wm11-eyebrow {
+  display:block;margin-bottom:9px;color:var(--wm11-gold);
+  font-size:10px;font-weight:900;letter-spacing:2px;
+  text-transform:uppercase;
+}
+.wm11-section-heading {
+  display:flex;align-items:center;justify-content:space-between;
+  gap:12px;margin:8px 0 14px;
+}
+.wm11-section-heading h2 {
+  margin:0;color:var(--wm11-white);
+  font-size:14px;font-weight:900;letter-spacing:.2px;
+}
+.wm11-section-heading p {
+  margin:4px 0 0;color:var(--wm11-muted);font-size:11px;
+}
+
+/* GENESIS 11 — controls */
+.wm11-action {
+  display:inline-flex;align-items:center;justify-content:center;
+  gap:9px;min-height:44px;padding:0 17px;
+  border:1px solid var(--wm11-gold-border);border-radius:11px;
+  color:#171106;background:linear-gradient(135deg,#ffda75,#e9aa25);
+  font-size:11px;font-weight:950;letter-spacing:.6px;
+  cursor:pointer;transition:transform .18s,border-color .18s,filter .18s;
+}
+.wm11-action:hover {filter:brightness(1.1);transform:translateY(-1px)}
+.wm11-action--secondary {
+  color:var(--wm11-gold-bright);background:#111720;
+  border-color:var(--wm11-gold-border);
+}
+.wm11-action--danger {
+  color:white;background:linear-gradient(135deg,#d83c50,#8f1f32);
+  border-color:rgba(255,82,100,.45);
+}
+.wm11-action--success {
+  color:#04150f;background:linear-gradient(135deg,#48edb3,#16a979);
+  border-color:rgba(32,214,154,.4);
+}
+.wm11-action:disabled,.wm11-action[aria-disabled="true"] {
+  opacity:.42;cursor:not-allowed;transform:none;filter:none;
+}
+.wm11-action:focus-visible {
+  outline:3px solid var(--wm11-gold-bright);outline-offset:3px;
+}
+
+/* GENESIS 11 — chart panels */
+.wm11-chart-panel {
+  min-width:0;min-height:260px;padding:18px;
+  border-radius:var(--wm11-radius);
+  background:linear-gradient(160deg,#121923,#0b0f15);
+  border:1px solid var(--wm11-border);
+}
+.wm11-chart-header {
+  display:flex;align-items:center;justify-content:space-between;
+  flex-wrap:wrap;gap:12px;margin-bottom:18px;
+}
+.wm11-chart-title {
+  margin:0;color:var(--wm11-white);
+  font-size:13px;font-weight:900;
+}
+.wm11-chart-subtitle {
+  margin-top:5px;color:var(--wm11-muted);font-size:10px;
+}
+.wm11-chart-stage {
+  position:relative;width:100%;min-height:190px;
+  overflow:hidden;border-radius:12px;
+  background:linear-gradient(180deg,rgba(240,184,47,.035),transparent);
+}
+.wm11-chart-stage canvas,.wm11-chart-stage svg {
+  display:block;width:100%;max-width:100%;
+}
+.wm11-chart-empty {
+  min-height:190px;display:grid;place-items:center;
+  color:var(--wm11-muted);font-size:12px;text-align:center;
+  border:1px dashed rgba(255,255,255,.1);border-radius:12px;
+  padding:20px;
+}
+
+/* GENESIS 11 — data tables */
+.wm11-table-wrap {
+  width:100%;overflow:auto;border-radius:14px;
+  border:1px solid var(--wm11-border);
+  background:var(--wm11-surface);
+}
+.wm11-table {
+  width:100%;min-width:560px;border-collapse:collapse;
+  font-size:12px;text-align:left;
+}
+.wm11-table th {
+  padding:14px 16px;background:#171e29;
+  color:var(--wm11-gold-bright);
+  font-size:10px;font-weight:900;letter-spacing:1px;
+  text-transform:uppercase;white-space:nowrap;
+}
+.wm11-table td {
+  padding:14px 16px;border-top:1px solid var(--wm11-border);
+  color:var(--wm11-text);white-space:nowrap;
+}
+.wm11-table tbody tr:hover {background:rgba(240,184,47,.045)}
+.wm11-data-label {
+  color:var(--wm11-muted);font-size:10px;
+  font-weight:850;letter-spacing:1px;text-transform:uppercase;
+}
+
+/* GENESIS 11 — navigation and status */
+.wm11-nav-row {
+  display:flex;align-items:center;gap:8px;
+  flex-wrap:wrap;padding:8px;
+  border:1px solid var(--wm11-border);
+  border-radius:14px;background:#0c1118;
+}
+.wm11-nav-item {
+  min-height:38px;padding:0 14px;border-radius:9px;
+  display:inline-flex;align-items:center;justify-content:center;
+  color:var(--wm11-muted);background:transparent;
+  border:1px solid transparent;font-size:11px;font-weight:850;
+}
+.wm11-nav-item[aria-current="page"],.wm11-nav-item.active {
+  color:var(--wm11-gold-bright);
+  background:rgba(240,184,47,.1);
+  border-color:var(--wm11-gold-border);
+}
+.wm11-status {
+  display:inline-flex;align-items:center;gap:7px;
+  min-height:26px;padding:0 10px;border-radius:30px;
+  border:1px solid var(--wm11-border);
+  color:var(--wm11-muted);background:#10151d;
+  font-size:9px;font-weight:900;letter-spacing:.7px;
+}
+.wm11-status::before {
+  content:"";width:7px;height:7px;border-radius:50%;
+  background:currentColor;
+}
+.wm11-status--active {color:var(--wm11-green)}
+.wm11-status--warning {color:var(--wm11-amber)}
+.wm11-status--danger {color:var(--wm11-red)}
+
+/* GENESIS 11 — form system */
+.wm11-form-grid {
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:16px;
+}
+.wm11-field {display:flex;flex-direction:column;gap:8px;min-width:0}
+.wm11-field label {
+  color:var(--wm11-muted);font-size:10px;
+  font-weight:900;letter-spacing:.8px;text-transform:uppercase;
+}
+.wm11-field input,.wm11-field select,.wm11-field textarea {
+  width:100%;min-width:0;min-height:44px;padding:12px 14px;
+  border:1px solid rgba(255,255,255,.12);border-radius:11px;
+  background:#090e15;color:var(--wm11-white);
+  font:inherit;font-size:13px;outline:none;
+}
+.wm11-field input:focus,.wm11-field select:focus,
+.wm11-field textarea:focus {
+  border-color:var(--wm11-gold);
+  box-shadow:0 0 0 3px rgba(240,184,47,.1);
+}
+.wm11-field textarea {min-height:110px;resize:vertical}
+.wm11-help {color:var(--wm11-muted);font-size:10px;line-height:1.5}
+
+/* GENESIS 11 — responsive composition */
+@media(max-width:1100px) {
+  .wm11-grid-4 {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .wm11-layout {grid-template-columns:minmax(0,1fr) 280px}
+}
+@media(max-width:820px) {
+  .wm11-layout {grid-template-columns:minmax(0,1fr)}
+  .wm11-side-column {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .wm11-grid-3 {grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:560px) {
+  :root {--wm11-gap:12px;--wm11-radius:15px}
+  .wm11-app-container {padding:13px}
+  .wm11-grid-2,.wm11-grid-3,.wm11-grid-4,
+  .wm11-form-grid,.wm11-side-column {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+  .wm11-card {padding:15px}
+  .wm11-card-value {font-size:23px}
+  .wm11-span-2 {grid-column:span 2}
+  .wm11-page-heading {align-items:flex-start}
+  .wm11-chart-panel {padding:14px;min-height:230px}
+}
+@media(max-width:370px) {
+  .wm11-grid-2,.wm11-grid-3,.wm11-grid-4,
+  .wm11-form-grid,.wm11-side-column {
+    grid-template-columns:minmax(0,1fr);
+  }
+  .wm11-span-2 {grid-column:auto}
+}
+
+/* GENESIS 11 — interaction polish */
+.wm11-card,.wm11-chart-panel,.wm11-nav-item,.wm11-action {
+  transition:background .18s ease,border-color .18s ease,
+             box-shadow .18s ease,transform .18s ease;
+}
+.wm11-card:hover {
+  border-color:rgba(240,184,47,.22);
+  box-shadow:var(--wm11-shadow),0 0 22px rgba(240,184,47,.055);
+}
+.wm11-skeleton {
+  border-radius:9px;min-height:16px;
+  background:linear-gradient(90deg,#151b24 20%,#242d39 45%,#151b24 70%);
+  background-size:220% 100%;animation:wm11-shimmer 1.7s linear infinite;
+}
+@keyframes wm11-shimmer {
+  to {background-position:-220% 0}
+}
+:focus-visible {outline-color:var(--wm11-gold-bright)}
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after {
+    animation-duration:.01ms!important;
+    animation-iteration-count:1!important;
+    scroll-behavior:auto!important;
+    transition-duration:.01ms!important;
+  }
+}

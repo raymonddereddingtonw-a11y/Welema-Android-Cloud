@@ -1,0 +1,15 @@
+.env
+.env.*
+*.pem
+*.key
+id_rsa
+*.sqlite
+*.sqlite3
+*.db
+__pycache__/
+*.py[cod]
+node_modules/
+venv/
+.venv/
+backups/
+.DS_Store
